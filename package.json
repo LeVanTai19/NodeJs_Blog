@@ -1,0 +1,31 @@
+{
+  "name": "blog",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "hoc",
+    "nodejs"
+  ],
+  "homepage": "https://github.com/LeVanTai19/NodeJs_Blog#readme",
+  "bugs": {
+    "url": "https://github.com/LeVanTai19/NodeJs_Blog/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeVanTai19/NodeJs_Blog.git"
+  },
+  "license": "ISC",
+  "author": "letai",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --inspect index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
