@@ -1,9 +1,29 @@
 @import 'variables';
 
-h1 {
-    color: $red-color;
+.card-course-item {
+    margin-top: 16px;
+    height: 400px;
+    display: flex; // Thêm display flex để sắp xếp nội dung theo chiều dọc
+    flex-direction: column; // Sắp xếp nội dung theo chiều dọc
 }
 
-h2 {
-    color: blue;
+.card-course-item img {
+    height: 200px;
+    object-fit: cover; // Đảm bảo hình ảnh không bị biến dạng và lấp đầy khung
 }
+
+.card-course-item .card-body {
+    flex-grow: 1; // Cho phép phần thân của card chiếm toàn bộ không gian còn lại
+    display: flex;
+    flex-direction: column;
+}
+
+.card-course-item .card-text {
+    flex-grow: 1; 
+}
+
+.card-course-item .btn.btn-primary {
+    margin-top: auto; // Đẩy nút xuống dưới cùng của card
+}
+
+
