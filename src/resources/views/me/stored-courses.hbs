@@ -20,10 +20,66 @@
                 <td>{{this.createdAt}}</td>
                 <td>
                     <a href="/courses/{{this._id}}/edit" class="btn btn-link">Sửa</a>
-                    <a href="" class="btn btn-link">Xóa</a>
+
+                    <a href=" " class="btn btn-link" data-bs-toggle="modal" data-id="{{this._id}}" data-bs-target="#delete-course-modal">Xóa</a>
                 </td>
             </tr>
+            {{else}}
+            <tr>
+                <td colspan="5" class="text-center">
+                    Bạn chưa thêm khóa học nào!
+                    <a href="/courses/create" class="btn btn-primary">Hãy thêm khóa học tại đây!</a>
+                </td>
+            </tr>
+
             {{/each}}
         </tbody>
     </table>
 </div>
+
+{{!--Confirm delete course--}}
+<div class="modal fade" id="delete-course-modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Xóa khóa học!?</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Bạn có chắc chắn muốn xóa khóa học này không?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button id="btn-delete-course" type="button" class="btn btn-danger">Chấp nhận xóa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{!-- Delete hidden form, dùng để ghi đè phương thức Post thành Delete --}}
+<form name="delete-course-form" method="POST"></form>
+
+{{!-- Script to handle delete course modal --}}
+<script>
+    // when dialog confirm clicked, send delete request to server
+    document.addEventListener('DOMContentLoaded', function () {
+        var courseId;
+        var deleteForm = document.forms['delete-course-form'];
+        var btnDeleteCourse = document.getElementById('btn-delete-course')
+
+        var deleteModal = document.getElementById('delete-course-modal');
+        // Khi modal được hiển thị, lấy ra ID của khóa học cần xóa từ nút "Xóa" đã click
+        deleteModal.addEventListener('show.bs.modal', function (event) {
+            // Lấy ra cái nút "Xóa" kế bên nút "sửa" ở trang "khóa học của tôi" 
+            var button = event.relatedTarget;
+            // Trích xuất cái ID từ thuộc tính data-id của nút xóa đó
+            courseId = button.getAttribute('data-id'); 
+        });
+
+        // Khi người dùng click vào nút "Chấp nhận xóa" trong modal, gửi yêu cầu xóa đến server
+        btnDeleteCourse.addEventListener('click', function () {
+            deleteForm.action = '/courses/' + courseId + '?_method=DELETE';
+            deleteForm.submit();
+        });
+});
+</script>
