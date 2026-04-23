@@ -46,11 +46,38 @@ class CourseController {
             .catch(next);
     }
 
-    // [DELETE] /courses/:id
+    // [DELETE] /courses/:id (soft delete)
     destroy(req, res, next) {
         Course.delete({ _id: req.params.id })
             .then(() => res.redirect('/me/stored/courses'))
             .catch(next);
+    }
+
+    // [DELETE] /courses/:id/force 
+    forceDestroy(req, res, next) {
+        Course.deleteOne({ _id: req.params.id })
+            .then(() => res.redirect('/me/trash/courses'))
+            .catch(next);
+    }
+
+     // [PATCH] /courses/:id/restore
+    restore(req, res, next) {
+        Course.restore({ _id: req.params.id })
+            .then(() => res.redirect('/me/trash/courses'))
+            .catch(next);
+    }
+
+    // [POST] /courses/handle-form-actions
+    handleFormActions(req, res, next) {
+        switch (req.body.action) {
+            case 'delete':
+                Course.delete({ _id: { $in: req.body ['courseIds[]'] } })
+                    .then(() => res.redirect('/me/stored/courses'))
+                    .catch(next);
+                break;
+            default:
+                res.json({ message: 'Hành động không hợp lệ!' });
+        }
     }
 }
 

@@ -5,6 +5,7 @@ const mongooseDelete = require('mongoose-delete');
 
 
 const Course = new Schema({
+
     name: { type: String, maxlength: 255, required: true },
     description: { type: String,maxlength: 400, required: true },
     image: { type: String, required: true },
@@ -16,12 +17,14 @@ const Course = new Schema({
     timestamps: true,
 });
 
+
 // ---- Area: Add plugins ----
 mongoose.plugin(slug);
 Course.plugin(slug);
 
+
 Course.plugin(mongooseDelete, {
-    deletedAt: true,
+    deletedAt: true, // add deletedAt field
     overrideMethods: 'all',
 });
 
